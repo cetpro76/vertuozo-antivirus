@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vertuozo 0.4v | Учебный проект по кибербезопасности</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0066ff;
+            --primary-dark: #0052d4;
+            --secondary: #00d4ff;
+            --dark: #0a192f;
+            --light: #f8f9fa;
+            --gray: #8892b0;
+            --success: #00ff88;
+            --danger: #ff4757;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #112240 100%);
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(0, 102, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 212, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .logo::after {
+            content: '0.4v';
+            position: absolute;
+            top: -10px;
+            right: -45px;
+            font-size: 1.2rem;
+            color: var(--secondary);
+            background: rgba(0, 212, 255, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 16px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 102, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 102, 255, 0.4);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn:hover::after {
+            opacity: 1;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+            margin-left: 20px;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 102, 255, 0.1);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+        }
+
+        section:nth-child(even) {
+            background: rgba(17, 34, 64, 0.5);
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            text-align: center;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        /* About */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .highlight {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .project-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            min-width: 250px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .info-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* Features */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 5px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(0, 102, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-card i {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        /* Screenshots */
+        .screenshots-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .screenshot {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .screenshot:hover {
+            transform: scale(1.03);
+        }
+
+        .screenshot img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .screenshot-caption {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            text-align: center;
+            font-style: italic;
+            color: var(--gray);
+        }
+
+        /* Download */
+        .download-box {
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, rgba(17, 34, 64, 0.8), rgba(10, 25, 47, 0.9));
+            border-radius: 20px;
+            padding: 50px;
+            text-align: center;
+            border: 1px solid rgba(0, 102, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .download-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .instructions {
+            text-align: left;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid var(--success);
+        }
+
+        .instructions ol {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            color: var(--success);
+        }
+
+        .warning {
+            color: var(--danger);
+            background: rgba(255, 71, 87, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 4px solid var(--danger);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a1425;
+            padding: 60px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .school-info {
+            margin-bottom: 30px;
+        }
+
+        .school-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .contacts {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .contact-link {
+            color: var(--gray);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                max-width: 300px;
+                margin: 10px auto;
+            }
+            
+            .btn-secondary {
+                margin-left: 0;
+            }
+            
+            .screenshot {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1 class="logo">VERTUOZO</h1>
+            <p class="tagline">Экспериментальный антивирусный модуль. Учебный проект по кибербезопасности, разработанный в рамках индивидуального проекта «Забота о компьютере»</p>
+            <a href="#download" class="btn">
+                <i class="fas fa-download"></i> Скачать Vertuozo 0.4v
+            </a>
+            <a href="#screenshots" class="btn btn-secondary">
+                <i class="fas fa-images"></i> Посмотреть скриншоты
+            </a>
+        </div>
+    </header>
+
+    <!-- About Project -->
+    <section id="about">
+        <div class="container">
+            <h2>О проекте</h2>
+            <div class="about-content">
+                <p><span class="highlight">Vertuozo 0.4v</span> — это антивирусный модуль, разработанный для демонстрации принципов работы антивирусного программного обеспечения и предоставления пользователю расширенного контроля над системными процессами.</p>
+                <p>Проект создан с использованием <span class="highlight">Python 3.9</span> и библиотек для системного программирования, что позволило реализовать мониторинг процессов, анализ загрузки ресурсов и управление автозагрузкой Windows.</p>
+                
+                <div class="project-info">
+                    <div class="info-card">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Разработчик</h3>
+                        <p>Пархоменко Илья Сергеевич</p>
+                        <p>10А класс</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-school"></i>
+                        <h3>Учебное заведение</h3>
+                        <p>МБОУ СШ №62</p>
+                        <p>им. Героя РФ О.А. Тибекина</p>
+                        <p>г. Красноярск</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <h3>Руководитель</h3>
+                        <p>Тимошенко С.М.</p>
+                        <p>Учитель информатики</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+        <div class="container">
+            <h2>Возможности Vertuozo</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Мониторинг процессов</h3>
+                    <p>Детальный анализ загрузки ЦП и ОЗУ для каждого процесса с пороговым значением >15%</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-play-circle"></i>
+                    <h3>Управление автозагрузкой</h3>
+                    <p>Просмотр и отключение программ в автозагрузке Windows через системный реестр</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Принудительное завершение</h3>
+                    <p>Завершение процессов вместе со всем дочерним деревом для борьбы с современными угрозами</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-search"></i>
+                    <h3>Сигнатурный анализ</h3>
+                    <p>Экспериментальный модуль для поиска известных угроз по хешам файлов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots">
+        <div class="container">
+            <h2>Скриншоты интерфейса</h2>
+            <div class="screenshots-container">
+                <div class="screenshot">
+                    <img src="screenshots/screen1.png" alt="Главное окно Vertuozo 0.4v">
+                    <div class="screenshot-caption">Главное окно программы с мониторингом процессов</div>
+                </div>
+                <div class="screenshot">
+                    <img src="screenshots/screen2.png" alt="Анализ системы Vertuozo">
+                    <div class="screenshot-caption">Анализ системных ресурсов и автозагрузки</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download">
+        <div class="container">
+            <div class="download-box">
+                <h2>Скачать Vertuozo 0.4v</h2>
+                
+                <div class="download-stats">
+                    <div class="stat">
+                        <div class="stat-number">8.29</div>
+                        <div>МБ архив</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">5000+</div>
+                        <div>строк кода</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">2</div>
+                        <div>скриншота</div>
+                    </div>
+                </div>
+
+                <div class="instructions">
+                    <h3><i class="fas fa-list-ol"></i> Инструкция по установке:</h3>
+                    <ol>
+                        <li>Скачайте архив <code>vertuozo_0.4v.zip</code></li>
+                        <li>Распакуйте архив в любую папку</li>
+                        <li>Убедитесь, что установлен <strong>Python 3.9 или новее</strong></li>
+                        <li>Установите зависимости, выполнив в терминале:<br>
+                            <code>pip install -r requirements.txt</code></li>
+                        <li>Запустите программу:<br>
+                            <code>python vertuozo.py</code></li>
+                    </ol>
+                </div>
+
+                <a href="download/vertuozo_0.4v.zip" class="btn" style="font-size: 1.2rem; padding: 18px 50px;">
+                    <i class="fas fa-file-archive"></i> Скачать архив (8.29 МБ)
+                </a>
+                
+                <div class="warning">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <strong>Внимание:</strong> Программа создана в учебных целях в рамках школьного проекта. Используйте на свой риск. Рекомендуется запуск в виртуальной среде.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="school-info">
+                    <div class="school-name">МБОУ СШ №62 им. Героя РФ О.А. Тибекина</div>
+                    <p>660042, г. Красноярск, ул.60 лет Октября, 21</p>
+                    <p>тел.: +7 (391) 217-97-66 | sch62@mailkrsk.ru</p>
+                </div>
+                
+                <div class="contacts">
+                    <a href="mailto:sch62@mailkrsk.ru" class="contact-link">
+                        <i class="fas fa-envelope"></i> sch62@mailkrsk.ru
+                    </a>
+                    <a href="#" class="contact-link">
+                        <i class="fas fa-file-pdf"></i> Полный текст проекта
+                    </a>
+                    <a href="#" class="contact-link">
+                        <i class="fab fa-github"></i> Исходный код
+                    </a>
+                </div>
+                
+                <div class="copyright">
+                    <p>© 2025-2026 Учебный проект «Vertuozo 0.4v». Все права на исходный код открыты для образовательных целей.</p>
+                    <p>Руководитель проекта: Тимошенко С.М. | Разработчик: Пархоменко Илья Сергеевич, 10А класс</p>
+                    <p>Сайт создан в рамках индивидуального проекта «Забота о компьютере»</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Анимация при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за карточками
+        document.querySelectorAll('.feature-card, .info-card, .screenshot').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
